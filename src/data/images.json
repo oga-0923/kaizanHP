@@ -1,0 +1,25 @@
+{
+  "_note": "画像の差し替え表。お店から料理写真をもらったら public/images/ に置いて、ここのパスを書き換えるだけで差し替わります。placeholder: true の間はサイトに「写真はメニュー表より」と表示されます。",
+  "placeholder": true,
+  "logo": "images/logo-placeholder.jpg",
+  "ogp": "images/ogp.jpg",
+  "hero": "images/menu/kaizan.jpg",
+  "series": {
+    "kaizan": "images/menu/kaizan.jpg",
+    "shoyu": "images/menu/shoyu.jpg",
+    "shio": "images/menu/shio.jpg",
+    "uokara": "images/menu/uokara.jpg",
+    "tanrei": "images/menu/tanrei-shoyu.jpg",
+    "miso": "images/menu/miso.jpg"
+  },
+  "items": {
+    "kaizan-itadaki": "images/menu/kaizan-itadaki.jpg",
+    "shoyu-itadaki": "images/menu/shoyu-itadaki.jpg",
+    "shio-itadaki": "images/menu/shio-itadaki.jpg",
+    "tanrei-shoyu": "images/menu/tanrei-shoyu.jpg",
+    "tanrei-shio": "images/menu/tanrei-shio.jpg",
+    "tsuke-uokara": "images/menu/tsuke-uokara.jpg",
+    "tsuke-shoyu": "images/menu/tsuke-shoyu.jpg",
+    "tsuke-shio": "images/menu/tsuke-shio.jpg"
+  }
+}

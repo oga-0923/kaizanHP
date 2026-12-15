@@ -1,0 +1,29 @@
+---
+import { useT, type Lang } from '../i18n';
+import { asset } from '../lib/asset';
+import SectionHead from './SectionHead.astro';
+import menu from '../data/menu.json';
+import images from '../data/images.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tm, isJa } = useT(lang);
+const series = menu.ramen.series;
+const img = images.series as Record<string, string>;
+---
+<section class="section soups" aria-labelledby="soups-h">
+  <SectionHead kicker="SOUPS" title={t('soups.title')} id="soups-h" />
+  <ol class="soup-list">
+    {series.map((s, i) => (
+      <li class={`soup-card soup-${s.id}`}>
+        <img src={asset(img[s.id])} alt={tm(`series.${s.id}.name`, s.name)} loading="lazy" width="360" height="240" />
+        <div class="soup-text">
+          <span class="soup-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p class="soup-tag">{tm(`series.${s.id}.tag`, s.tag ?? '')}</p>
+          <h3>{tm(`series.${s.id}.name`, s.name)}</h3>
+          {!isJa && <p class="ja-name" lang="ja">{s.name}</p>}
+          <p class="soup-desc">{tm(`series.${s.id}.desc`, s.description ?? '')}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

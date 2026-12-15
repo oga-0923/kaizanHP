@@ -1,0 +1,35 @@
+{
+  "_note": "店舗情報。null の項目はまだ確認できていないもの。サイトには「確認中」と表示され、HTMLに <!-- TODO: 要確認 --> が出ます。確認できたら値を入れるだけで表示・構造化データに反映されます。",
+  "name": "らーめん・つけ麺 海山",
+  "name_en": "KAIZAN RAMEN",
+  "branch": "浜松店",
+  "location_note": "静岡大学浜松キャンパス前",
+  "tel": "053-482-7799",
+  "tel_confirmed": false,
+  "tel_todo": "アルバイト募集ポスター記載の番号。店舗代表番号か要確認",
+  "address": null,
+  "postal_code": null,
+  "map_url": "https://maps.app.goo.gl/QGtQYPujMS3tcNsQ7",
+  "map_embed_query": null,
+  "_map_embed_query_hint": "住所が確定したら、例: \"らーめん・つけ麺 海山 浜松店\" や住所文字列を入れると地図が埋め込まれます",
+  "hours": null,
+  "_hours_example": [
+    { "days": ["Mo", "Tu"], "opens": "11:00", "closes": "14:00" }
+  ],
+  "_hours_hint": "求人ポスターのシフトは 10:30〜14:00 / 18:00〜22:00（昼夜2部制と思われる）。営業時間はお店に確認してから hours に入れること",
+  "closed": null,
+  "instagram": null,
+  "_instagram_hint": "@ramen.k… まで判読。正しいアカウント名（@なし）を入れる",
+  "parking": null,
+  "payment": null,
+  "seats": null,
+  "_seats_hint": "カウンター席＋座敷（口コミより・要確認）",
+  "recruit": {
+    "wage": 1100,
+    "shifts": ["10:30〜14:00", "18:00〜22:00"],
+    "line_url": null,
+    "_line_url_hint": "ポスターのQRコードの先（LINE応募用URL）を確認して入れる"
+  },
+  "logo_confirmed": false,
+  "photos_confirmed": false
+}

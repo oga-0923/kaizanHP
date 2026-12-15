@@ -1,0 +1,30 @@
+---
+import { useT, type Lang } from '../i18n';
+import SectionHead from './SectionHead.astro';
+import Todo from './Todo.astro';
+import shop from '../data/shop.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, yen } = useT(lang);
+const r = shop.recruit;
+const telHref = `tel:${shop.tel.replace(/[^0-9+]/g, '')}`;
+---
+<section class="section recruit" id="recruit" aria-labelledby="recruit-h">
+  <SectionHead kicker="RECRUIT" title={t('recruit.title')} id="recruit-h" />
+  <div class="recruit-card">
+    <p class="recruit-lead">{t('recruit.lead')}</p>
+    <p class="wage"><span>{t('recruit.wage')}</span> <b>{yen(r.wage)}</b></p>
+    <div class="shifts">
+      <span class="label">{t('recruit.shifts')}</span>
+      <ul>{r.shifts.map((s) => <li>{s}</li>)}</ul>
+      <small>{t('recruit.shiftNote')}</small>
+    </div>
+    <p>{t('recruit.apply')}</p>
+    <div class="recruit-actions">
+      {r.line_url
+        ? <a class="btn btn-line" href={r.line_url} target="_blank" rel="noopener">{t('recruit.line')}</a>
+        : <Todo lang={lang} note="LINE応募用URL（ポスターのQRの先）" show={false} />}
+      <a class="btn btn-yellow" href={telHref}>{t('recruit.tel')}</a>
+    </div>
+  </div>
+</section>

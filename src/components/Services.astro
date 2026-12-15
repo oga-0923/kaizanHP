@@ -1,0 +1,13 @@
+---
+import { useT, type Lang } from '../i18n';
+import menu from '../data/menu.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tm } = useT(lang);
+---
+<aside class="section services" aria-labelledby="services-h">
+  <h2 id="services-h" class="small-head">{t('services.title')}</h2>
+  <ul>
+    {menu.services.map((s) => <li>{tm(`service.${s.id}`, s.text)}</li>)}
+  </ul>
+</aside>

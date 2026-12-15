@@ -1,0 +1,23 @@
+---
+import { useT, type Lang } from '../i18n';
+import { asset } from '../lib/asset';
+import Todo from './Todo.astro';
+interface Props {
+  lang: Lang; id: string; name: string; price: number;
+  premium?: boolean; img?: string; tag?: string; note?: string; todo?: string;
+}
+const { lang, id, name, price, premium, img, tag, note, todo } = Astro.props;
+const { tm, yen, isJa } = useT(lang);
+const label = tm(`item.${id}`, name);
+---
+<li class:list={['price-row', { premium, 'has-img': !!img && premium }]}>
+  {img && premium && <img class="row-img" src={asset(img)} alt="" loading="lazy" width="96" height="64" />}
+  <span class="row-name">
+    {label}
+    {!isJa && <small class="ja-name" lang="ja">{name}</small>}
+    {tag && <small class="row-tag">{tag}</small>}
+    {note && <small class="row-note">{note}</small>}
+  </span>
+  <span class="row-dots" aria-hidden="true"></span>
+  <span class="price">{yen(price)}{todo && <Todo lang={lang} note={`${name}: ${todo}`} show={false} />}</span>
+</li>

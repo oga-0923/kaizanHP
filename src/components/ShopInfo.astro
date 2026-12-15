@@ -1,0 +1,66 @@
+---
+// 店舗情報。shop.json の null 項目は「確認中」+ <!-- TODO: 要確認 -->。
+import { useT, type Lang } from '../i18n';
+import SectionHead from './SectionHead.astro';
+import Todo from './Todo.astro';
+import HoursText from './HoursText.astro';
+import shop from '../data/shop.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const telHref = `tel:${shop.tel.replace(/[^0-9+]/g, '')}`;
+const rows: { key: string; value: string | null; todo: string }[] = [
+  { key: 'shop.closed', value: shop.closed, todo: '定休日' },
+  { key: 'shop.parking', value: shop.parking, todo: '駐車場の有無' },
+  { key: 'shop.payment', value: shop.payment, todo: '支払い方法（キャッシュレス対応）' },
+  { key: 'shop.seats', value: shop.seats, todo: '席（カウンター＋座敷・口コミより）' },
+];
+const embed = shop.map_embed_query
+  ? `https://www.google.com/maps?q=${encodeURIComponent(shop.map_embed_query)}&output=embed`
+  : null;
+---
+<section class="section shop" id="access" aria-labelledby="shop-h">
+  <SectionHead kicker="ACCESS" title={t('shop.title')} id="shop-h" />
+  <div class="shop-grid">
+    <dl class="shop-table">
+      <div><dt>{t('shop.location')}</dt><dd>{shop.location_note}</dd></div>
+      <div>
+        <dt>{t('shop.address')}</dt>
+        <dd>{shop.address ?? <Todo lang={lang} note="住所（Googleマップのリンク先で確認）" />}</dd>
+      </div>
+      <div><dt>{t('shop.hours')}</dt><dd><HoursText lang={lang} /></dd></div>
+      <div>
+        <dt>{t('shop.tel')}</dt>
+        <dd>
+          <a class="tel-link" href={telHref}>{shop.tel}</a>
+          {!shop.tel_confirmed && <Todo lang={lang} note={shop.tel_todo} show={false} />}
+        </dd>
+      </div>
+      <div>
+        <dt>{t('shop.instagram')}</dt>
+        <dd>
+          {shop.instagram
+            ? <a href={`https://www.instagram.com/${shop.instagram}/`} target="_blank" rel="noopener">@{shop.instagram}</a>
+            : <Todo lang={lang} note="Instagramアカウント名（@ramen.k… まで判読）" />}
+        </dd>
+      </div>
+      {rows.map((r) => (
+        <div><dt>{t(r.key)}</dt><dd>{r.value ?? <Todo lang={lang} note={r.todo} />}</dd></div>
+      ))}
+    </dl>
+
+    <div class="map-box">
+      {embed
+        ? <iframe src={embed} title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        : <div class="map-placeholder">
+            <Todo lang={lang} note="地図埋め込み（住所確定後に shop.json の map_embed_query を設定）" show={false} />
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <p>{shop.location_note}</p>
+          </div>}
+      <div class="shop-actions">
+        <a class="btn btn-red" href={shop.map_url} target="_blank" rel="noopener">{t('shop.mapOpen')}</a>
+        <a class="btn btn-ghost" href={telHref}>{t('shop.call')}</a>
+      </div>
+    </div>
+  </div>
+</section>

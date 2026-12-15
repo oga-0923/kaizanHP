@@ -1,0 +1,9 @@
+---
+// 未確定の情報の目印。HTMLに <!-- TODO: 要確認 --> を出し、画面には「確認中」と出す。
+import { useT, type Lang } from '../i18n';
+interface Props { lang: Lang; note: string; show?: boolean }
+const { lang, note, show = true } = Astro.props;
+const { t } = useT(lang);
+const comment = `<!-- TODO: 要確認 ${note.replace(/-->/g, '')} -->`;
+---
+<Fragment set:html={comment} />{show && <span class="tbc">{t('tbc')}</span>}

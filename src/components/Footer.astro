@@ -1,0 +1,14 @@
+---
+import { useT, type Lang } from '../i18n';
+import Todo from './Todo.astro';
+import shop from '../data/shop.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, isJa } = useT(lang);
+---
+<footer class="site-footer">
+  {!shop.photos_confirmed && <Todo lang={lang} note="写真・ロゴをHPに使う許可、公開の最終OK（お店に確認）" show={false} />}
+  <p class="footer-name">らーめん・つけ麺 海山 浜松店<br /><span>KAIZAN RAMEN Hamamatsu</span></p>
+  {!isJa && <p class="fine">{t('footer.mt')}</p>}
+  <p class="fine">© KAIZAN RAMEN</p>
+</footer>

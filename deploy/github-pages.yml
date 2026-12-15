@@ -1,0 +1,36 @@
+# GitHub Pages への公開。
+# お店との交渉が済むまで勝手に公開されないよう、push では動かず
+# 「Actions → Deploy to GitHub Pages → Run workflow」を押したときだけ動く。
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # 独自ドメインにする場合は SITE をそのURLに、BASE を / に変える
+      SITE: https://oga-0923.github.io
+      BASE: /kaizanHP
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

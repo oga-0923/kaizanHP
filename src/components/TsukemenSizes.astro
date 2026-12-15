@@ -1,0 +1,29 @@
+---
+// つけ麺の麺量表。棒の長さ＝グラム数。
+import { useT, type Lang } from '../i18n';
+import SectionHead from './SectionHead.astro';
+import menu from '../data/menu.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tm, yen, isJa } = useT(lang);
+const sizes = menu.tsukemen.sizes;
+const max = Math.max(...sizes.map((s) => s.grams));
+---
+<section class="section sizes" id="tsukemen-sizes" aria-labelledby="sizes-h">
+  <SectionHead kicker="TSUKEMEN" title={t('sizes.title')} id="sizes-h" />
+  <ol class="size-chart">
+    {sizes.map((s) => (
+      <li class:list={['size-row', { free: s.extra === 0 }]}>
+        <span class="size-name">
+          {tm(`size.${s.id}`, s.name)}
+          {!isJa && <small lang="ja">{s.name}</small>}
+        </span>
+        <span class="size-bar" style={`--w:${(s.grams / max) * 100}%`}>
+          <span class="size-g">{s.grams.toLocaleString('en-US')}g</span>
+        </span>
+        <span class="size-price">{s.extra === 0 ? (s.id === 'nami' ? '—' : t('sizes.free')) : `+${yen(s.extra)}`}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="fine">※ {tm('sizes.note', menu.tsukemen.size_note)}</p>
+</section>

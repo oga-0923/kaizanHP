@@ -1,0 +1,153 @@
+{
+  "_note": "店内メニュー写真(2026-12-15撮影)から書き起こし。価格は税込・円。価格を変えるときは price の数字だけ直せばサイト全体（メニュー表・構造化データ）に反映されます。todo がある項目は公開前にお店に確認すること。id は翻訳・画像の紐付けに使うので変えないでください。",
+  "ramen": {
+    "note": "らーめん大盛無料",
+    "series": [
+      {
+        "id": "kaizan",
+        "name": "海山豚骨（醤油・塩）",
+        "tag": "濃厚魚介系",
+        "description": "濃厚でまろやかな豚骨スープ。口に広がる魚介の香りが大人気",
+        "option": "醤油味か塩味をお選びください",
+        "items": [
+          { "id": "kaizan", "name": "海山豚骨", "price": 800 },
+          { "id": "kaizan-ajitama", "name": "海山味玉", "price": 900 },
+          { "id": "kaizan-chashu", "name": "海山叉焼（チャーシュー）", "price": 950 },
+          { "id": "kaizan-itadaki", "name": "頂き！海山豚骨", "price": 1100, "premium": true }
+        ]
+      },
+      {
+        "id": "shoyu",
+        "name": "香る醤油豚骨",
+        "tag": "やみつき焦がしニンニク",
+        "description": "地元の特選醤油を使用。自家製焦がしニンニク油との相性が抜群",
+        "items": [
+          { "id": "shoyu", "name": "香る醤油豚骨", "price": 780 },
+          { "id": "shoyu-ajitama", "name": "香る醤油味玉", "price": 880 },
+          { "id": "shoyu-chashu", "name": "香る醤油叉焼", "price": 930 },
+          { "id": "shoyu-itadaki", "name": "頂き！香る醤油豚骨", "price": 1080, "premium": true }
+        ]
+      },
+      {
+        "id": "shio",
+        "name": "香る塩豚骨",
+        "tag": "ほんのり海老風味",
+        "description": "ミネラル豊富な海塩を使用。自家製甘海老油に厳選した小海老、ほんのり香る海老の香りが人気",
+        "items": [
+          { "id": "shio", "name": "香る塩豚骨", "price": 780 },
+          { "id": "shio-ajitama", "name": "香る塩味玉", "price": 880 },
+          { "id": "shio-chashu", "name": "香る塩叉焼", "price": 930 },
+          { "id": "shio-itadaki", "name": "頂き！香る塩豚骨", "price": 1080, "premium": true }
+        ]
+      },
+      {
+        "id": "uokara",
+        "name": "魚辛豚骨（醤油・塩）",
+        "reading": "うおから",
+        "tag": "魚介系・マイルドな辛さ",
+        "description": "魚介の旨みにマイルドな辛さ。辛さは5段階から調整できます",
+        "option": "醤油味か塩味をお選びください",
+        "spice_levels": [null, "中辛", "激辛", "鬼辛", "痛辛"],
+        "todo": "辛さ1段階目の名前が写真で読めない（要確認）",
+        "items": [{ "id": "uokara", "name": "魚辛豚骨", "price": 1000 }]
+      },
+      {
+        "id": "tanrei",
+        "name": "和風淡麗",
+        "reading": "たんれい",
+        "tag": "和風系・あっさり清湯",
+        "description": "鶏がら（醤油）と魚介だし（塩）、2つの澄んだ和風スープ。細麺で",
+        "items": [
+          { "id": "tanrei-shoyu", "name": "和風淡麗・醤油", "tag": "和風系・鶏がらの清湯", "price": 780 },
+          { "id": "tanrei-shio", "name": "和風淡麗・塩", "tag": "和風系・魚介だしの清湯", "price": 780 }
+        ]
+      },
+      {
+        "id": "miso",
+        "name": "特製味噌らーめん",
+        "tag": "中太ちぢれ麺",
+        "description": "もやしたっぷりの豚骨味噌。スープは和風に、麺は細麺にも変更できます",
+        "items": [
+          {
+            "id": "miso",
+            "name": "もやし豚骨味噌ラーメン",
+            "price": 980,
+            "notes": ["大盛り無料", "細麺に変更できます", "豚骨スープを和風スープに変更可能"]
+          }
+        ]
+      }
+    ]
+  },
+  "tsukemen": {
+    "items": [
+      { "id": "tsuke-uokara", "name": "魚辛つけ麺（醤油・塩）", "price": 1080 },
+      { "id": "tsuke-shoyu", "name": "魚介醤油つけ麺", "price": 880 },
+      { "id": "tsuke-shio", "name": "魚介塩つけ麺", "price": 880 }
+    ],
+    "sizes": [
+      { "id": "nami", "name": "並盛", "grams": 250, "extra": 0 },
+      { "id": "oomori", "name": "大盛り", "grams": 370, "extra": 0, "free": true },
+      { "id": "tokumori", "name": "特盛", "grams": 500, "extra": 150 },
+      { "id": "yamamori", "name": "山盛り", "grams": 750, "extra": 300 },
+      { "id": "chojo", "name": "頂上盛り", "grams": 1250, "extra": 450 }
+    ],
+    "size_note": "グラム表示は茹で上がりの重量",
+    "temperature": [
+      { "id": "hiyamori", "name": "冷盛り", "description": "冷たい麺です" },
+      { "id": "atsumori", "name": "熱盛り", "description": "熱々の麺です" }
+    ]
+  },
+  "noodles": {
+    "firmness_scale": [
+      { "id": "konaotoshi", "name": "粉落し" },
+      { "id": "harigane", "name": "はりがね" },
+      { "id": "barikata", "name": "バリかた" },
+      { "id": "kata", "name": "かた麺" },
+      { "id": "futsu", "name": "ふつう麺" },
+      { "id": "yawa", "name": "やわ麺" }
+    ],
+    "firmness_scale_note": "店内掲示と同じく、左が硬・右が柔",
+    "types": [
+      { "id": "chubuto", "for": "豚骨系らーめん", "noodle": "中太麺", "firmness": ["kata", "futsu", "yawa"] },
+      { "id": "temomi", "for": "つけ麺", "noodle": "手もみ麺", "firmness": ["kata", "futsu", "yawa"] },
+      { "id": "chijire", "for": "味噌らーめん", "noodle": "中太ちぢれ麺", "firmness": ["kata", "futsu", "yawa"] },
+      { "id": "hosomen", "for": "和風淡麗らーめん・替え玉", "noodle": "細麺", "firmness": ["konaotoshi", "harigane", "barikata", "kata", "futsu", "yawa"] }
+    ],
+    "note": "どの麺も大盛り無料（つけ麺は370gまで）。上記の麺は細麺に変更でき、細麺は6段階の硬さから選べます"
+  },
+  "toppings": [
+    { "id": "t-itadaki", "name": "頂きのせ", "price": 300 },
+    { "id": "t-chashu", "name": "チャーシュー", "price": 150 },
+    { "id": "t-ajitama", "name": "味玉", "price": 100 },
+    { "id": "t-nori", "name": "焼き海苔（4枚）", "price": 100 },
+    { "id": "t-menma", "name": "メンマ", "price": 100 },
+    { "id": "t-onion", "name": "玉ねぎスライス", "price": 100 },
+    { "id": "t-garlic", "name": "フライドニンニク", "price": 100 },
+    { "id": "t-ebi", "name": "小海老", "price": 100 },
+    { "id": "t-spinach", "name": "ほうれん草", "price": 100 },
+    { "id": "kaedama", "name": "替え玉", "price": 120, "note": "細麺。お客様のタイミングで茹でます" }
+  ],
+  "rice": [
+    { "id": "rice-s", "name": "ごはん小", "price": 100 },
+    { "id": "rice-m", "name": "ごはん中", "price": 150 },
+    { "id": "rice-l", "name": "ごはん大", "price": 300 },
+    { "id": "chashu-don", "name": "チャーシュー丼", "price": 380 },
+    { "id": "chahan", "name": "炒飯", "price": 500 }
+  ],
+  "sides": {
+    "title": "誘惑の一品",
+    "items": [
+      { "id": "gyoza-garlic", "name": "焼き餃子 ニンニク入り（5ケ）", "price": 380 },
+      { "id": "gyoza-ginger", "name": "生姜入り餃子（5ケ）", "price": 380 },
+      { "id": "karaage", "name": "うま塩唐揚げ（5ケ）", "price": 480, "todo": "価格シールの上にテープ。480円と読めるが要確認" },
+      { "id": "menma-snack", "name": "おつまみメンマ", "price": 280 },
+      { "id": "cheese-harumaki", "name": "チーズ春巻き", "price": 480 },
+      { "id": "aburi-chashu", "name": "炙りチャーシュー", "price": 480 }
+    ]
+  },
+  "services": [
+    { "id": "warisoup", "text": "割りスープあり（味が濃い・薄い場合はスタッフへ）" },
+    { "id": "kaeshi", "text": "卓上にカエシ（ラーメン・つけ麺用）、紅しょうが等" },
+    { "id": "bell", "text": "スタッフ呼び出しベルあり" }
+  ]
+}

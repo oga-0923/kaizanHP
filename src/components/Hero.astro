@@ -1,0 +1,38 @@
+---
+import { useT, type Lang } from '../i18n';
+import { asset } from '../lib/asset';
+import HoursText from './HoursText.astro';
+import shop from '../data/shop.json';
+import images from '../data/images.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, isJa } = useT(lang);
+---
+<section class="hero" id="top">
+  <div class="hero-photo" aria-hidden="true">
+    <img src={asset(images.hero)} alt="" width="720" height="380" fetchpriority="high" />
+  </div>
+  <div class="hero-body">
+    <p class="hero-place">{shop.location_note}{!isJa && <span> · Hamamatsu</span>}</p>
+    <h1 class="hero-title">
+      <span class="hero-catch">{t('hero.catch1')}<br />{t('hero.catch2')}</span>
+      <span class="hero-name">らーめん・つけ麺 海山 <small>浜松店</small></span>
+    </h1>
+    <p class="hero-lead">{t('hero.lead')}</p>
+
+    <div class="free-badge" role="note">
+      <span class="free-diamond"><span>{t('hero.free1')}<br /><b>{t('hero.free2')}</b></span></span>
+      <span class="free-note">{t('hero.freeNote')}</span>
+    </div>
+
+    <p class="hero-hours">
+      <span class="label">{t('hero.hours')}</span>
+      <HoursText lang={lang} />
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-red" href={shop.map_url} target="_blank" rel="noopener">{t('hero.map')}</a>
+      <a class="btn btn-ghost" href="#menu">{t('hero.menu')}</a>
+    </div>
+  </div>
+</section>

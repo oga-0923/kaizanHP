@@ -1,0 +1,188 @@
+---
+// メニュー（タブ切替）。中身はすべて src/data/menu.json から生成。
+// JSが無い環境では全タブの中身が縦に並んで表示される。
+import { useT, type Lang } from '../i18n';
+import { asset } from '../lib/asset';
+import SectionHead from './SectionHead.astro';
+import PriceRow from './PriceRow.astro';
+import Todo from './Todo.astro';
+import menu from '../data/menu.json';
+import images from '../data/images.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tm, isJa } = useT(lang);
+
+const itemImg = images.items as Record<string, string>;
+const seriesImg = images.series as Record<string, string>;
+const ramenSeries = menu.ramen.series.filter((s) => s.id !== 'miso');
+const miso = menu.ramen.series.find((s) => s.id === 'miso')!;
+const misoItem = miso.items[0] as { id: string; name: string; price: number; notes?: string[] };
+
+const tabs = [
+  { id: 'ramen', label: t('tab.ramen') },
+  { id: 'tsukemen', label: t('tab.tsukemen') },
+  { id: 'miso', label: t('tab.miso') },
+  { id: 'toppings', label: t('tab.toppings') },
+  { id: 'rice', label: t('tab.rice') },
+  { id: 'sides', label: t('tab.sides') },
+];
+---
+<section class="section menu" id="menu" aria-labelledby="menu-h">
+  <SectionHead kicker="MENU" title={t('menu.title')} id="menu-h" />
+  <p class="menu-meta">
+    <span class="chip chip-yellow">{t('menu.free')}</span>
+    <span>{t('menu.taxIncl')}</span>
+  </p>
+
+  <div class="tablist" role="tablist" aria-label={t('menu.title')} hidden>
+    {tabs.map((tab, i) => (
+      <button type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{tab.label}</button>
+    ))}
+  </div>
+
+  {/* らーめん */}
+  <div class="tabpanel" role="tabpanel" id="panel-ramen" aria-labelledby="tab-ramen">
+    <h3 class="panel-title">{t('tab.ramen')}</h3>
+    {ramenSeries.map((s) => (
+      <article class="series">
+        <header class="series-head">
+          <img class="series-thumb" src={asset(seriesImg[s.id])} alt="" loading="lazy" width="120" height="90" />
+          <div>
+            <h4>{tm(`series.${s.id}.name`, s.name)}</h4>
+            {!isJa && <p class="ja-name" lang="ja">{s.name}</p>}
+            <p class="series-tag">{tm(`series.${s.id}.tag`, s.tag ?? '')}</p>
+            {s.option && <p class="series-option">※ {tm(`series.${s.id}.option`, s.option)}</p>}
+          </div>
+        </header>
+        {s.spice_levels && (
+          <div class="spice">
+            <p class="spice-title">🌶 {t('menu.spice')}</p>
+            <ol class="spice-steps">
+              {s.spice_levels.map((lv, i) => (
+                <li style={`--lv:${i}`}>
+                  {lv ? tm(`spice.${i}`, lv) : <Todo lang={lang} note={s.todo ?? '辛さの段階名'} />}
+                  {lv && !isJa && <small lang="ja">{lv}</small>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        <ul class="price-list">
+          {s.items.map((item) => (
+            <PriceRow lang={lang} id={item.id} name={item.name} price={item.price}
+                      premium={'premium' in item && item.premium}
+                      img={itemImg[item.id]}
+                      tag={'tag' in item ? tm(`itemtag.${item.id}`, item.tag as string) : undefined} />
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  {/* つけ麺 */}
+  <div class="tabpanel" role="tabpanel" id="panel-tsukemen" aria-labelledby="tab-tsukemen">
+    <h3 class="panel-title">{t('tab.tsukemen')}</h3>
+    <ul class="card-grid">
+      {menu.tsukemen.items.map((item) => (
+        <li class="dish-card">
+          <img src={asset(itemImg[item.id])} alt={tm(`item.${item.id}`, item.name)} loading="lazy" width="360" height="270" />
+          <div class="dish-card-body">
+            <h4>{tm(`item.${item.id}`, item.name)}</h4>
+            {!isJa && <p class="ja-name" lang="ja">{item.name}</p>}
+            <p class="price">{useT(lang).yen(item.price)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="panel-note">{t('menu.tsukeNote')}</p>
+    <ul class="temp-list">
+      {menu.tsukemen.temperature.map((tp) => (
+        <li class={`temp temp-${tp.id}`}>
+          <b>{tm(`temp.${tp.id}`, tp.name)}</b>
+          <span>{tm(`tempdesc.${tp.id}`, tp.description)}</span>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-ghost btn-small" href="#tsukemen-sizes">{t('menu.tsukeSizesLink')} ↓</a>
+  </div>
+
+  {/* 味噌 */}
+  <div class="tabpanel" role="tabpanel" id="panel-miso" aria-labelledby="tab-miso">
+    <h3 class="panel-title">{t('tab.miso')}</h3>
+    <article class="miso-feature">
+      <img src={asset(seriesImg.miso)} alt={tm(`item.${misoItem.id}`, misoItem.name)} loading="lazy" width="720" height="430" />
+      <div class="miso-body">
+        <p class="series-tag">{tm('series.miso.name', miso.name)}</p>
+        <h4>{tm(`item.${misoItem.id}`, misoItem.name)}</h4>
+        {!isJa && <p class="ja-name" lang="ja">{misoItem.name}</p>}
+        <p class="price price-big">{useT(lang).yen(misoItem.price)}</p>
+        <ul class="note-chips">
+          {(misoItem.notes ?? []).map((n, i) => <li>{tm(`note.miso.${i}`, n)}</li>)}
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  {/* トッピング */}
+  <div class="tabpanel" role="tabpanel" id="panel-toppings" aria-labelledby="tab-toppings">
+    <h3 class="panel-title">{t('tab.toppings')}</h3>
+    <ul class="price-list paper">
+      {menu.toppings.map((item) => (
+        <PriceRow lang={lang} id={item.id} name={item.name} price={item.price}
+                  note={'note' in item ? tm(`note.${item.id}`, item.note as string) : undefined} />
+      ))}
+    </ul>
+  </div>
+
+  {/* ご飯・丼 */}
+  <div class="tabpanel" role="tabpanel" id="panel-rice" aria-labelledby="tab-rice">
+    <h3 class="panel-title">{t('tab.rice')}</h3>
+    <ul class="price-list paper">
+      {menu.rice.map((item) => <PriceRow lang={lang} id={item.id} name={item.name} price={item.price} />)}
+    </ul>
+  </div>
+
+  {/* 誘惑の一品 */}
+  <div class="tabpanel" role="tabpanel" id="panel-sides" aria-labelledby="tab-sides">
+    <h3 class="panel-title">{t('tab.sides')}</h3>
+    <ul class="price-list paper">
+      {menu.sides.items.map((item) => (
+        <PriceRow lang={lang} id={item.id} name={item.name} price={item.price}
+                  todo={'todo' in item ? (item.todo as string) : undefined} />
+      ))}
+    </ul>
+  </div>
+
+  {images.placeholder && <p class="photo-note">{t('menu.photoNote')}</p>}
+</section>
+
+<script>
+  // タブ切替（矢印キー対応）。JSが動いたときだけタブ表示にする。
+  const list = document.querySelector<HTMLElement>('.menu .tablist');
+  if (list) {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((b) => document.getElementById(b.getAttribute('aria-controls')!)!);
+    list.hidden = false;
+    document.documentElement.classList.add('has-tabs');
+    const select = (i: number, focus = false) => {
+      tabs.forEach((b, j) => {
+        const on = i === j;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', (e) => {
+        const rtl = document.dir === 'rtl';
+        const next = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+        if (next) { e.preventDefault(); select((i + next + tabs.length) % tabs.length, true); }
+      });
+    });
+    panels.forEach((p, j) => (p.hidden = j !== 0));
+  }
+</script>

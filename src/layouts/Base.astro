@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { LANGS, langInfo, langPath, useT, type Lang } from '../i18n';
+import { buildJsonLd } from '../lib/schema';
+import images from '../data/images.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const info = langInfo(lang);
+const { t } = useT(lang);
+
+const site = (Astro.site?.href ?? 'https://example.com/').replace(/\/$/, '');
+const abs = (path: string) => site + path;
+const pageUrl = abs(langPath(lang));
+const ogImage = abs(import.meta.env.BASE_URL.replace(/\/?$/, '/') + images.ogp);
+const jsonLd = buildJsonLd(abs(langPath('ja')), pageUrl, ogImage, info.hreflang);
+
+const fontFamilies = [
+  'Yuji+Boku',
+  'Dela+Gothic+One',
+  'Noto+Sans+JP:wght@400;700;900',
+  ...(info.font ? [info.font] : []),
+];
+const fontHref = `https://fonts.googleapis.com/css2?${fontFamilies.map((f) => `family=${f}`).join('&')}&display=swap`;
+const favicon = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'favicon.svg';
+---
+<!doctype html>
+<html lang={info.hreflang} dir={info.dir} data-lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t('meta.title')}</title>
+    <meta name="description" content={t('meta.description')} />
+    <meta name="theme-color" content="#111111" />
+    <link rel="canonical" href={pageUrl} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(langPath(l.code))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(langPath('ja'))} />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:site_name" content="らーめん・つけ麺 海山 浜松店" />
+    <meta property="og:title" content={t('meta.title')} />
+    <meta property="og:description" content={t('meta.description')} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : info.hreflang.replace('-', '_')} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontHref} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {lang === 'ja' && (
+      <script is:inline>
+        // 以前に別の言語を選んだ人は、その言語ページへ（言語メニューで日本語を選ぶと解除）
+        try {
+          var l = localStorage.getItem('kaizan-lang');
+          if (l && l !== 'ja' && !location.hash) location.replace(l + '/');
+        } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

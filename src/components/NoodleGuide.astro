@@ -1,0 +1,49 @@
+---
+// 麺の選び方。硬さの帯は店内掲示と同じ「左＝硬 → 右＝柔」の6色。
+import { useT, type Lang } from '../i18n';
+import SectionHead from './SectionHead.astro';
+import menu from '../data/menu.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tm, isJa } = useT(lang);
+const scale = menu.noodles.firmness_scale;
+---
+<section class="section noodles" id="noodles" aria-labelledby="noodles-h">
+  <SectionHead kicker="NOODLES" title={t('noodles.title')} id="noodles-h" />
+  <p class="section-lead">{t('noodles.lead')}</p>
+
+  <div class="firm-board" dir="ltr">
+    <div class="firm-axis" aria-hidden="true">
+      <span class="firm-end hard">{isJa ? '硬' : t('noodles.hard')}</span>
+      <span class="firm-arrow"></span>
+      <span class="firm-end soft">{isJa ? '柔' : t('noodles.soft')}</span>
+    </div>
+    <ol class="firm-bands">
+      {scale.map((f, i) => (
+        <li class={`band band-${i}`}>
+          <span class="band-ja" lang="ja">{f.name}</span>
+          {!isJa && <span class="band-tr">{tm(`firm.${f.id}`, f.name)}</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <ul class="noodle-cards">
+    {menu.noodles.types.map((n) => (
+      <li class={`noodle-card noodle-${n.id}`}>
+        <p class="noodle-for">{tm(`noodlefor.${n.id}`, n.for)}</p>
+        <h3>{tm(`noodle.${n.id}`, n.noodle)}{!isJa && <small class="ja-name" lang="ja"> {n.noodle}</small>}</h3>
+        <p class="noodle-choose">{t('noodles.choose')}</p>
+        <ol class="mini-scale" dir="ltr" aria-label={t('noodles.choose')}>
+          {scale.map((f, i) => (
+            <li class:list={[`band-${i}`, { on: n.firmness.includes(f.id) }]}
+                aria-hidden={n.firmness.includes(f.id) ? undefined : 'true'}>
+              {n.firmness.includes(f.id) ? tm(`firm.${f.id}`, f.name) : ''}
+            </li>
+          ))}
+        </ol>
+      </li>
+    ))}
+  </ul>
+  <p class="callout">{t('noodles.hosoNote')}</p>
+</section>
