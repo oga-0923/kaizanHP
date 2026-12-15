@@ -55,10 +55,31 @@ grep -o '<!-- TODO[^>]*>' dist/index.html
 - 公開URL（`astro.config.mjs` の `SITE`）
 - 翻訳（機械翻訳）をネイティブにチェック
 
-## 公開
+## 公開（お店のOKが出てから）
 
-- **Netlify**: リポジトリを連携し、Build command `npm run build`、Publish directory `dist`。
-- **GitHub Pages**: Actions で `withastro/action` を使う。プロジェクトページ（`https://<user>.github.io/kaizan-hp/`）なら環境変数 `BASE=/kaizan-hp` と `SITE=https://<user>.github.io` を設定。
+リポジトリ: https://github.com/oga-0923/kaizanHP （非公開・現在は未公開）
+
+**注意**: GitHub Pages は、無料プランだとリポジトリを「公開」にしないと使えません（非公開のまま使うには GitHub Pro が必要）。ソースを非公開のまま無料で出したいなら Netlify（方法B）。
+
+### 方法A: GitHub Pages（公開URL: https://oga-0923.github.io/kaizanHP/）
+
+1. `gh` に workflow 権限を追加（ブラウザでの承認が出る）
+   `~/.local/gh-cli/gh_2.104.0_macOS_arm64/bin/gh auth refresh -s workflow`
+2. 公開用ワークフローを所定の場所へ移して push
+   `mkdir -p .github/workflows && git mv deploy/github-pages.yml .github/workflows/deploy.yml && git commit -m "Pages 公開ワークフローを有効化" && git push`
+3. （無料プランの場合）GitHub の Settings → General → Danger Zone → Change visibility → Public
+4. Settings → Pages → Build and deployment の Source を「GitHub Actions」にする
+5. Actions タブ → Deploy to GitHub Pages → Run workflow
+   （このワークフローは手動実行のみ。push しただけでは公開されない。価格などを更新したら再度 Run workflow）
+
+### 方法B: Netlify（ソース非公開のまま・無料）
+
+1. https://app.netlify.com で GitHub 連携 → Add new site → Import an existing project → `kaizanHP`
+2. Build command `npm run build` / Publish directory `dist`
+3. Environment variables に `SITE` = 割り当てられたURL（例 `https://kaizan-hamamatsu.netlify.app`）を設定
+4. Deploy（以後 main に push するたびに自動更新）
+
+どちらも、公開前に「公開前チェック」の TODO をすべて解消すること。
 
 ## 構成
 
