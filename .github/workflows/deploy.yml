@@ -1,9 +1,12 @@
 # GitHub Pages への公開。
-# お店との交渉が済むまで勝手に公開されないよう、push では動かず
-# 「Actions → Deploy to GitHub Pages → Run workflow」を押したときだけ動く。
+# main に push すると自動で公開される。
+# 手動で公開し直すときは「Actions → Deploy to GitHub Pages → Run workflow」。
+# 自動公開を止めるときは、下の push: と branches: の2行を消す。
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

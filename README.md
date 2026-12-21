@@ -124,7 +124,7 @@ grep -o '<!-- TODO[^>]*>' dist/index.html
 
 ## 公開（お店のOKが出てから）
 
-リポジトリ: https://github.com/oga-0923/kaizanHP （非公開・現在は未公開）
+リポジトリ: https://github.com/oga-0923/kaizanHP （main に push すると自動で公開）
 
 **注意**: GitHub Pages は、無料プランだとリポジトリを「公開」にしないと使えません（非公開のまま使うには GitHub Pro が必要）。ソースを非公開のまま無料で出したいなら Netlify（方法B）。
 
@@ -138,7 +138,9 @@ grep -o '<!-- TODO[^>]*>' dist/index.html
 3. （無料プランの場合）GitHub の Settings → General → Danger Zone → Change visibility → Public
 4. Settings → Pages → Build and deployment の Source を「GitHub Actions」にする
 5. Actions タブ → Deploy to GitHub Pages → Run workflow
-   （このワークフローは手動実行のみ。push しただけでは公開されない。価格などを更新したら再度 Run workflow）
+   （2回目以降は不要。main に push すると自動で公開される。1〜2分で反映、古い表示のままなら Ctrl + F5）
+
+自動公開を止めるときは、`.github/workflows/deploy.yml` の `push:` と `branches: [main]` の2行を消します（Run workflow での手動公開だけになる）。
 
 ### 方法B: Netlify（ソース非公開のまま・無料）
 
