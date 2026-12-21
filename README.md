@@ -61,7 +61,8 @@ grep -o '<!-- TODO[^>]*>' dist/index.html
 
 **注意**: GitHub Pages は、無料プランだとリポジトリを「公開」にしないと使えません（非公開のまま使うには GitHub Pro が必要）。ソースを非公開のまま無料で出したいなら Netlify（方法B）。
 
-### 方法A: GitHub Pages（公開URL: https://oga-0923.github.io/kaizanHP/）
+### 方法A: GitHub Pages
+📱 [海山ホームページを開く](https://oga-0923.github.io/kaizanHP/)
 
 1. `gh` に workflow 権限を追加（ブラウザでの承認が出る）
    `~/.local/gh-cli/gh_2.104.0_macOS_arm64/bin/gh auth refresh -s workflow`
