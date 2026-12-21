@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'Toutes les nouilles peuvent être remplacées par des nouilles fines, proposées en 6 niveaux de fermeté.',
   'services.title': 'Bon à savoir', 'shop.title': 'Infos pratiques', 'shop.address': 'Adresse', 'shop.hours': 'Horaires', 'shop.closed': 'Fermeture',
   'shop.tel': 'Téléphone', 'shop.parking': 'Parking', 'shop.payment': 'Paiement', 'shop.seats': 'Places', 'shop.location': 'Emplacement',
+  'shop.options': 'Services proposés', 'option.dinein': 'Sur place', 'option.delivery': 'Livraison',
+  'option.parking_yes': 'Disponible', 'option.cash': 'Espèces', 'option.paypay': 'PayPay', 'option.counter': 'Comptoir', 'option.zashiki': 'Places sur tatami',
   'shop.mapOpen': 'Ouvrir dans Google Maps', 'shop.call': 'Appeler',
   'recruit.title': 'Nous recrutons à temps partiel', 'recruit.lead': 'Recherche personnel de salle et de cuisine. Étudiants, débutants, parents au foyer et seniors bienvenus !',
   'recruit.wage': 'Salaire horaire', 'recruit.shifts': 'Créneaux', 'recruit.shiftNote': 'Vous choisissez vos créneaux', 'recruit.apply': 'Postulez simplement par LINE ou par téléphone',

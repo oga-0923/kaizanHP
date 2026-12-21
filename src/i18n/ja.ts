@@ -60,6 +60,8 @@ export default {
   'shop.payment': 'お支払い',
   'shop.seats': '席',
   'shop.location': '場所',
+  'shop.options': '利用方法', 'option.dinein': '店内飲食', 'option.delivery': '宅配',
+  'option.parking_yes': 'あり', 'option.cash': '現金', 'option.paypay': 'PayPay', 'option.counter': 'カウンター席', 'option.zashiki': '座敷',
   'shop.mapOpen': 'Googleマップで開く',
   'shop.call': '電話をかける',
   'recruit.kicker': 'RECRUIT',

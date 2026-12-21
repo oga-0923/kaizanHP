@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'يمكن استبدال أي نودلز أعلاه بالنودلز الرفيعة، المتوفرة بست درجات تماسك.',
   'services.title': 'معلومات مفيدة', 'shop.title': 'معلومات المطعم', 'shop.address': 'العنوان', 'shop.hours': 'ساعات العمل', 'shop.closed': 'يوم الإغلاق',
   'shop.tel': 'الهاتف', 'shop.parking': 'موقف السيارات', 'shop.payment': 'طرق الدفع', 'shop.seats': 'المقاعد', 'shop.location': 'الموقع',
+  'shop.options': 'خيارات الخدمة', 'option.dinein': 'تناول الطعام في المطعم', 'option.delivery': 'توصيل',
+  'option.parking_yes': 'متوفر', 'option.cash': 'نقدًا', 'option.paypay': 'PayPay', 'option.counter': 'مقاعد على الكاونتر', 'option.zashiki': 'جلسات تاتامي',
   'shop.mapOpen': 'افتح في خرائط Google', 'shop.call': 'اتصل',
   'recruit.title': 'مطلوب موظفون بدوام جزئي', 'recruit.lead': 'نبحث عن موظفين للصالة والمطبخ. نرحّب بالطلاب والمبتدئين وربّات/أرباب البيوت وكبار السن!',
   'recruit.wage': 'الأجر بالساعة', 'recruit.shifts': 'المناوبات', 'recruit.shiftNote': 'اختر مناوباتك بنفسك', 'recruit.apply': 'قدّم بسهولة عبر LINE أو الهاتف',

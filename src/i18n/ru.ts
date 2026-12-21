@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'Любую лапшу можно заменить на тонкую — у неё 6 степеней твёрдости.',
   'services.title': 'Полезно знать', 'shop.title': 'О ресторане', 'shop.address': 'Адрес', 'shop.hours': 'Часы работы', 'shop.closed': 'Выходной',
   'shop.tel': 'Телефон', 'shop.parking': 'Парковка', 'shop.payment': 'Оплата', 'shop.seats': 'Места', 'shop.location': 'Расположение',
+  'shop.options': 'Варианты обслуживания', 'option.dinein': 'В зале', 'option.delivery': 'Доставка',
+  'option.parking_yes': 'Есть', 'option.cash': 'Наличные', 'option.paypay': 'PayPay', 'option.counter': 'Места у стойки', 'option.zashiki': 'Места на татами',
   'shop.mapOpen': 'Открыть в Google Картах', 'shop.call': 'Позвонить',
   'recruit.title': 'Ищем сотрудников на подработку', 'recruit.lead': 'Нужны сотрудники зала и кухни. Студенты, без опыта, домохозяйки и пенсионеры — добро пожаловать!',
   'recruit.wage': 'Оплата в час', 'recruit.shifts': 'Смены', 'recruit.shiftNote': 'Смены выбираете сами', 'recruit.apply': 'Откликайтесь через LINE или по телефону',

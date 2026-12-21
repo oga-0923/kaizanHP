@@ -2,6 +2,7 @@
 import { useT, type Lang } from '../i18n';
 import { asset } from '../lib/asset';
 import HoursText from './HoursText.astro';
+import ClosedText from './ClosedText.astro';
 import shop from '../data/shop.json';
 import images from '../data/images.json';
 interface Props { lang: Lang }
@@ -28,6 +29,8 @@ const { t, isJa } = useT(lang);
     <p class="hero-hours">
       <span class="label">{t('hero.hours')}</span>
       <HoursText lang={lang} />
+      <span class="label">{t('shop.closed')}</span>
+      <ClosedText lang={lang} />
     </p>
 
     <div class="hero-actions">

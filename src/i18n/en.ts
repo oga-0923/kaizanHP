@@ -51,6 +51,8 @@ export default {
   'shop.payment': 'Payment',
   'shop.seats': 'Seating',
   'shop.location': 'Location',
+  'shop.options': 'Service options', 'option.dinein': 'Dine-in', 'option.delivery': 'Delivery',
+  'option.parking_yes': 'Available', 'option.cash': 'Cash', 'option.paypay': 'PayPay', 'option.counter': 'Counter seats', 'option.zashiki': 'Tatami seating',
   'shop.mapOpen': 'Open in Google Maps',
   'shop.call': 'Call',
   'recruit.title': 'Part-time staff wanted',

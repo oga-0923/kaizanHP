@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'Cualquier fideo puede cambiarse por fideos finos, que tienen 6 niveles de dureza.',
   'services.title': 'Información útil', 'shop.title': 'Información del local', 'shop.address': 'Dirección', 'shop.hours': 'Horario', 'shop.closed': 'Cierre',
   'shop.tel': 'Teléfono', 'shop.parking': 'Aparcamiento', 'shop.payment': 'Pago', 'shop.seats': 'Asientos', 'shop.location': 'Ubicación',
+  'shop.options': 'Opciones de servicio', 'option.dinein': 'Consumo en el local', 'option.delivery': 'Entrega a domicilio',
+  'option.parking_yes': 'Disponible', 'option.cash': 'Efectivo', 'option.paypay': 'PayPay', 'option.counter': 'Barra', 'option.zashiki': 'Sala de tatami',
   'shop.mapOpen': 'Abrir en Google Maps', 'shop.call': 'Llamar',
   'recruit.title': 'Buscamos personal a tiempo parcial', 'recruit.lead': 'Buscamos personal de sala y cocina. ¡Bienvenidos estudiantes, principiantes, amas/os de casa y mayores!',
   'recruit.wage': 'Salario por hora', 'recruit.shifts': 'Turnos', 'recruit.shiftNote': 'Tú eliges tus turnos', 'recruit.apply': 'Solicita por LINE o por teléfono',

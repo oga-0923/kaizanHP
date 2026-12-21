@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'ऊपर के सभी नूडल्स पतले नूडल्स से बदले जा सकते हैं, जिनमें 6 स्तर की सख़्ती चुन सकते हैं।',
   'services.title': 'जानकारी', 'shop.title': 'दुकान की जानकारी', 'shop.address': 'पता', 'shop.hours': 'समय', 'shop.closed': 'छुट्टी',
   'shop.tel': 'फ़ोन', 'shop.parking': 'पार्किंग', 'shop.payment': 'भुगतान', 'shop.seats': 'बैठने की जगह', 'shop.location': 'स्थान',
+  'shop.options': 'सेवा विकल्प', 'option.dinein': 'रेस्तरां में भोजन', 'option.delivery': 'होम डिलीवरी',
+  'option.parking_yes': 'उपलब्ध', 'option.cash': 'नकद', 'option.paypay': 'PayPay', 'option.counter': 'काउंटर सीटें', 'option.zashiki': 'तातामी बैठक',
   'shop.mapOpen': 'Google Maps में खोलें', 'shop.call': 'कॉल करें',
   'recruit.title': 'पार्ट-टाइम स्टाफ़ चाहिए', 'recruit.lead': 'हॉल और रसोई स्टाफ़ की भर्ती। छात्र, नए लोग, गृहिणी/गृहस्थ और वरिष्ठ नागरिकों का स्वागत है!',
   'recruit.wage': 'प्रति घंटा वेतन', 'recruit.shifts': 'शिफ़्ट', 'recruit.shiftNote': 'शिफ़्ट आप ख़ुद चुनें', 'recruit.apply': 'LINE या फ़ोन से आसानी से आवेदन करें',

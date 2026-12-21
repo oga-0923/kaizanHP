@@ -8,5 +8,5 @@ const { lang } = Astro.props;
 const hours = shop.hours as null | { label?: string; days: string[]; opens: string; closes: string }[];
 ---
 {hours
-  ? <span>{hours.map((h) => `${h.opens}〜${h.closes}`).join(' / ')}</span>
+  ? <span dir="ltr">{hours.map((h) => `${h.opens}〜${h.closes}`).join(' / ')}</span>
   : <Todo lang={lang} note="営業時間（求人ポスターのシフトは 10:30〜14:00 / 18:00〜22:00）" />}

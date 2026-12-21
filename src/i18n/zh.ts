@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': '以上面条均可换成细面。细面有6种硬度可选。',
   'services.title': '温馨提示', 'shop.title': '店铺信息', 'shop.address': '地址', 'shop.hours': '营业时间', 'shop.closed': '定休日',
   'shop.tel': '电话', 'shop.parking': '停车场', 'shop.payment': '支付方式', 'shop.seats': '座位', 'shop.location': '位置',
+  'shop.options': '用餐方式', 'option.dinein': '堂食', 'option.delivery': '外送',
+  'option.parking_yes': '有', 'option.cash': '现金', 'option.paypay': 'PayPay', 'option.counter': '吧台座位', 'option.zashiki': '榻榻米座位',
   'shop.mapOpen': '在Google地图中打开', 'shop.call': '拨打电话',
   'recruit.title': '招聘兼职', 'recruit.lead': '招聘大厅・厨房员工。欢迎学生、无经验者、家庭主妇（主夫）、老年人！',
   'recruit.wage': '时薪', 'recruit.shifts': '班次', 'recruit.shiftNote': '班次自由申报', 'recruit.apply': '欢迎通过LINE或电话咨询',

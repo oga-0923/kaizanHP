@@ -53,15 +53,14 @@ export function buildJsonLd(siteUrl: string, pageUrl: string, imageUrl: string, 
   };
 
   if (shop.tel_confirmed && shop.tel) restaurant.telephone = shop.tel;
-  if (shop.address) {
-    restaurant.address = {
-      '@type': 'PostalAddress',
-      streetAddress: shop.address,
-      ...(shop.postal_code ? { postalCode: shop.postal_code } : {}),
-      addressRegion: '静岡県',
-      addressCountry: 'JP',
-    };
-  }
+  restaurant.address = {
+    '@type': 'PostalAddress',
+    streetAddress: shop.address_street,
+    addressLocality: shop.address_locality,
+    addressRegion: shop.address_region,
+    postalCode: shop.postal_code,
+    addressCountry: 'JP',
+  };
   if (Array.isArray(shop.hours)) {
     restaurant.openingHoursSpecification = (shop.hours as { days: string[]; opens: string; closes: string }[]).map((h) => ({
       '@type': 'OpeningHoursSpecification',

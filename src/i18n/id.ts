@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'Semua mi di atas bisa diganti mi tipis, yang punya 6 tingkat kekerasan.',
   'services.title': 'Info berguna', 'shop.title': 'Info toko', 'shop.address': 'Alamat', 'shop.hours': 'Jam buka', 'shop.closed': 'Hari libur',
   'shop.tel': 'Telepon', 'shop.parking': 'Parkir', 'shop.payment': 'Pembayaran', 'shop.seats': 'Tempat duduk', 'shop.location': 'Lokasi',
+  'shop.options': 'Opsi layanan', 'option.dinein': 'Makan di tempat', 'option.delivery': 'Pesan antar',
+  'option.parking_yes': 'Tersedia', 'option.cash': 'Tunai', 'option.paypay': 'PayPay', 'option.counter': 'Kursi konter', 'option.zashiki': 'Tempat duduk tatami',
   'shop.mapOpen': 'Buka di Google Maps', 'shop.call': 'Telepon',
   'recruit.title': 'Lowongan kerja paruh waktu', 'recruit.lead': 'Dicari staf aula dan dapur. Pelajar, pemula, ibu/bapak rumah tangga, dan lansia dipersilakan!',
   'recruit.wage': 'Upah per jam', 'recruit.shifts': 'Shift', 'recruit.shiftNote': 'Shift bisa dipilih sendiri', 'recruit.apply': 'Lamar dengan mudah lewat LINE atau telepon',

@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'Qualquer macarrão pode ser trocado pelo fino, que tem 6 pontos de firmeza.',
   'services.title': 'Bom saber', 'shop.title': 'Informações da loja', 'shop.address': 'Endereço', 'shop.hours': 'Horário', 'shop.closed': 'Folga',
   'shop.tel': 'Telefone', 'shop.parking': 'Estacionamento', 'shop.payment': 'Pagamento', 'shop.seats': 'Lugares', 'shop.location': 'Localização',
+  'shop.options': 'Opções de serviço', 'option.dinein': 'Consumo no local', 'option.delivery': 'Entrega',
+  'option.parking_yes': 'Disponível', 'option.cash': 'Dinheiro', 'option.paypay': 'PayPay', 'option.counter': 'Balcão', 'option.zashiki': 'Lugares em tatame',
   'shop.mapOpen': 'Abrir no Google Maps', 'shop.call': 'Ligar',
   'recruit.title': 'Vagas de meio período', 'recruit.lead': 'Procuramos pessoal de salão e cozinha. Estudantes, iniciantes, donas/os de casa e idosos são bem-vindos!',
   'recruit.wage': 'Salário por hora', 'recruit.shifts': 'Turnos', 'recruit.shiftNote': 'Você escolhe seus turnos', 'recruit.apply': 'Candidate-se pelo LINE ou por telefone',

@@ -18,6 +18,8 @@ export default {
   'noodles.hosoNote': 'উপরের যেকোনো নুডলস পাতলা নুডলসে বদলানো যায়, যাতে ৬ স্তরের শক্তভাব বেছে নেওয়া যায়।',
   'services.title': 'জেনে রাখুন', 'shop.title': 'দোকানের তথ্য', 'shop.address': 'ঠিকানা', 'shop.hours': 'খোলার সময়', 'shop.closed': 'বন্ধের দিন',
   'shop.tel': 'ফোন', 'shop.parking': 'পার্কিং', 'shop.payment': 'পেমেন্ট', 'shop.seats': 'আসন', 'shop.location': 'অবস্থান',
+  'shop.options': 'পরিষেবার ধরন', 'option.dinein': 'রেস্তোরাঁয় বসে খাওয়া', 'option.delivery': 'হোম ডেলিভারি',
+  'option.parking_yes': 'আছে', 'option.cash': 'নগদ', 'option.paypay': 'PayPay', 'option.counter': 'কাউন্টার আসন', 'option.zashiki': 'তাতামি আসন',
   'shop.mapOpen': 'Google Maps-এ খুলুন', 'shop.call': 'কল করুন',
   'recruit.title': 'খণ্ডকালীন কর্মী চাই', 'recruit.lead': 'হল ও রান্নাঘরের কর্মী নিয়োগ চলছে। ছাত্রছাত্রী, অনভিজ্ঞ, গৃহিণী/গৃহকর্তা ও প্রবীণদের স্বাগত!',
   'recruit.wage': 'ঘণ্টাপ্রতি মজুরি', 'recruit.shifts': 'শিফট', 'recruit.shiftNote': 'শিফট নিজেই বেছে নিন', 'recruit.apply': 'LINE বা ফোনে সহজেই আবেদন করুন',

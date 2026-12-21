@@ -1,0 +1,17 @@
+---
+// 定休日の表示。shop.json の closed（曜日コード）を各言語の曜日名にする。
+import { langInfo, useT, type Lang } from '../i18n';
+import Todo from './Todo.astro';
+import shop from '../data/shop.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { isJa } = useT(lang);
+const closed = shop.closed as null | string[];
+const ORDER = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const fmt = new Intl.DateTimeFormat(langInfo(lang).hreflang, { weekday: 'long', timeZone: 'UTC' });
+// 2024-01-01 は月曜日
+const dayName = (d: string) => fmt.format(new Date(Date.UTC(2024, 0, 1 + ORDER.indexOf(d))));
+---
+{closed
+  ? <span>{closed.map(dayName).join(isJa ? '・' : ', ')}</span>
+  : <Todo lang={lang} note="定休日" />}

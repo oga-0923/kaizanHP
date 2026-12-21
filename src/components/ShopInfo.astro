@@ -4,16 +4,23 @@ import { useT, type Lang } from '../i18n';
 import SectionHead from './SectionHead.astro';
 import Todo from './Todo.astro';
 import HoursText from './HoursText.astro';
+import ClosedText from './ClosedText.astro';
 import shop from '../data/shop.json';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { t } = useT(lang);
+const { t, isJa } = useT(lang);
 const telHref = `tel:${shop.tel.replace(/[^0-9+]/g, '')}`;
-const rows: { key: string; value: string | null; todo: string }[] = [
-  { key: 'shop.closed', value: shop.closed, todo: '定休日' },
+// 合言葉（cash など）は各言語の訳に、それ以外の文字はそのまま表示する
+const options = (list: string[]) =>
+  list.map((o) => {
+    const key = `option.${o}`;
+    const text = t(key);
+    return text === key ? o : text;
+  }).join(' / ');
+const rows: { key: string; value: string[] | null; todo: string }[] = [
   { key: 'shop.parking', value: shop.parking, todo: '駐車場の有無' },
   { key: 'shop.payment', value: shop.payment, todo: '支払い方法（キャッシュレス対応）' },
-  { key: 'shop.seats', value: shop.seats, todo: '席（カウンター＋座敷・口コミより）' },
+  { key: 'shop.seats', value: shop.seats, todo: '席の種類' },
 ];
 const embed = shop.map_embed_query
   ? `https://www.google.com/maps?q=${encodeURIComponent(shop.map_embed_query)}&output=embed`
@@ -26,9 +33,13 @@ const embed = shop.map_embed_query
       <div><dt>{t('shop.location')}</dt><dd>{shop.location_note}</dd></div>
       <div>
         <dt>{t('shop.address')}</dt>
-        <dd>{shop.address ?? <Todo lang={lang} note="住所（Googleマップのリンク先で確認）" />}</dd>
+        <dd>
+          {!isJa && <><span dir="ltr">{shop.address_en}</span><br /></>}
+          <span lang="ja" dir="ltr">〒{shop.postal_code} {shop.address_region}{shop.address_locality}{shop.address_street}</span>
+        </dd>
       </div>
       <div><dt>{t('shop.hours')}</dt><dd><HoursText lang={lang} /></dd></div>
+      <div><dt>{t('shop.closed')}</dt><dd><ClosedText lang={lang} /></dd></div>
       <div>
         <dt>{t('shop.tel')}</dt>
         <dd>
@@ -40,12 +51,19 @@ const embed = shop.map_embed_query
         <dt>{t('shop.instagram')}</dt>
         <dd>
           {shop.instagram
-            ? <a href={`https://www.instagram.com/${shop.instagram}/`} target="_blank" rel="noopener">@{shop.instagram}</a>
-            : <Todo lang={lang} note="Instagramアカウント名（@ramen.k… まで判読）" />}
+            ? <a href={`https://www.instagram.com/${shop.instagram}/`} target="_blank" rel="noopener" dir="ltr">@{shop.instagram}</a>
+            : <Todo lang={lang} note="Instagramアカウント名" />}
+        </dd>
+      </div>
+      <div>
+        <dt>{t('shop.options')}</dt>
+        <dd>
+          {options(shop.service_options)}
+          <Todo lang={lang} note="宅配の対応サービス・注文方法" show={false} />
         </dd>
       </div>
       {rows.map((r) => (
-        <div><dt>{t(r.key)}</dt><dd>{r.value ?? <Todo lang={lang} note={r.todo} />}</dd></div>
+        <div><dt>{t(r.key)}</dt><dd>{r.value ? options(r.value) : <Todo lang={lang} note={r.todo} />}</dd></div>
       ))}
     </dl>
 
